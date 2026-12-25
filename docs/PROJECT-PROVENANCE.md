@@ -2,7 +2,7 @@
 
 ## Repository of record
 
-The maintained source repository is [Vikoot-Reddy/Placement-Management-System](https://github.com/Vikoot-Reddy/Placement-Management-System), owned by the GitHub account [@Vikoot-Reddy](https://github.com/Vikoot-Reddy). The repository's branch history and commits provide the change record.
+The maintained source repository is [Vikoot/Placement-Management-System](https://github.com/Vikoot/Placement-Management-System), owned by the GitHub account [@Vikoot](https://github.com/Vikoot). The repository's branch history and commits provide the change record.
 
 ## Recovered project
 

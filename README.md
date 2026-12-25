@@ -1,8 +1,8 @@
 # Placement Management System
 
-Full stack placement portal restored from the Spring Tools project. The backend is Spring Boot 3.2 / Java 17; the frontend is React and Vite.
+Full-stack university placement management portal built with Java 17, Spring Boot, React, and MySQL. Manage students, companies, placements, analytics, reports, and AI-assisted recommendations.
 
-Project owner and provenance: [@Vikoot-Reddy](https://github.com/Vikoot-Reddy). See [AUTHORS.md](AUTHORS.md) and [docs/PROJECT-PROVENANCE.md](docs/PROJECT-PROVENANCE.md).
+Project owner and provenance: [@Vikoot](https://github.com/Vikoot). See [AUTHORS.md](AUTHORS.md) and [docs/PROJECT-PROVENANCE.md](docs/PROJECT-PROVENANCE.md).
 
 ## Features
 
