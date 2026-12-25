@@ -48,7 +48,7 @@ public class StudentController {
         return studentService.saveStudent(student);
     }
 
-    @GetMapping("/students/delete/{id}")
+    @DeleteMapping("/students/{id}")
     public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
         studentService.deleteStudent(id);
         return ResponseEntity.noContent().build();

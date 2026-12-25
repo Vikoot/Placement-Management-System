@@ -51,19 +51,11 @@ public class AuthController {
             return ResponseEntity.status(409).build();
         }
 
-        Role role = Role.STUDENT;
-        if (request.getRole() != null && !request.getRole().isBlank()) {
-            try {
-                role = Role.valueOf(request.getRole().toUpperCase());
-            } catch (IllegalArgumentException ignored) {
-                role = Role.STUDENT;
-            }
-        }
-
         User user = new User();
         user.setUsername(request.getUsername());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(role);
+        // Public registration must never grant privileged roles from user input.
+        user.setRole(Role.STUDENT);
         userRepository.save(user);
 
         String token = jwtUtil.generateToken(user.getUsername(), user.getRole().name());

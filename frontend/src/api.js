@@ -37,7 +37,7 @@ export const api = {
   getStudents: (params) => request(`/students${toQuery(params)}`),
   addStudent: (payload) => request('/students/add', { method: 'POST', body: JSON.stringify(payload) }),
   updateStudent: (id, payload) => request(`/students/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
-  deleteStudent: (id) => request(`/students/delete/${id}`),
+  deleteStudent: (id) => request(`/students/${id}`, { method: 'DELETE' }),
   exportStudentsCsv: (params) => `${API_BASE}/students/export/csv${toQuery(params)}`,
   exportStudentsExcel: (params) => `${API_BASE}/students/export/excel${toQuery(params)}`,
 
