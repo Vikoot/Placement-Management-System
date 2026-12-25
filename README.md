@@ -4,6 +4,13 @@ Full-stack university placement management portal built with Java 17, Spring Boo
 
 Project owner and provenance: [@Vikoot](https://github.com/Vikoot). See [AUTHORS.md](AUTHORS.md) and [docs/PROJECT-PROVENANCE.md](docs/PROJECT-PROVENANCE.md).
 
+## Live deployment
+
+- Frontend: [placement-management-system-1-zk5b.onrender.com](https://placement-management-system-1-zk5b.onrender.com/)
+- Spring Boot API: [placement-management-system-hpaf.onrender.com](https://placement-management-system-hpaf.onrender.com/)
+
+The production frontend build reads `frontend/.env.production`, which sets `VITE_API_BASE` to the Spring Boot API. The backend CORS configuration allows the frontend origin. For a different deployment, set `VITE_API_BASE` in the frontend service before building; Vite embeds this value in the generated assets.
+
 ## Features
 
 - Dashboard and placement analytics
