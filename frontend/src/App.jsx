@@ -101,6 +101,7 @@ export default function App() {
     username: localStorage.getItem('username') || ''
   });
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
+  const [loginPending, setLoginPending] = useState(false);
   const [registerForm, setRegisterForm] = useState({ username: '', password: '', role: 'STUDENT' });
   const [showRegister, setShowRegister] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -244,11 +245,26 @@ export default function App() {
   const onLogin = async (e) => {
     e.preventDefault();
     setError('');
-    const res = await api.login(loginForm);
-    localStorage.setItem('token', res.token);
-    localStorage.setItem('role', res.role);
-    localStorage.setItem('username', res.username);
-    setAuth({ token: res.token, role: res.role, username: res.username });
+    setLoginPending(true);
+    try {
+      const res = await api.login(loginForm);
+      localStorage.setItem('token', res.token);
+      localStorage.setItem('role', res.role);
+      localStorage.setItem('username', res.username);
+      setAuth({ token: res.token, role: res.role, username: res.username });
+    } catch (err) {
+      if (err.name === 'TimeoutError' || err.name === 'AbortError') {
+        setError('The placement API did not respond in time. On Render, the first request can take about 50 seconds while the service wakes. Please try again.');
+      } else if (err.message === 'Failed to fetch' || err.message === 'NetworkError when attempting to fetch resource.') {
+        setError('Could not reach the placement API. It may still be starting; wait a moment and try again.');
+      } else if (err.message.includes('401')) {
+        setError('Sign-in failed. Check your username and password.');
+      } else {
+        setError(err.message || 'Sign-in failed. Please try again.');
+      }
+    } finally {
+      setLoginPending(false);
+    }
   };
 
   const onRegister = async (e) => {
@@ -519,14 +535,17 @@ export default function App() {
           <form onSubmit={onLogin}>
             <div className="mb-3">
               <label className="form-label">Username</label>
-              <input className="form-control" value={loginForm.username} onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })} required />
+              <input className="form-control" value={loginForm.username} onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })} disabled={loginPending} required />
             </div>
             <div className="mb-3">
               <label className="form-label">Password</label>
-              <input type="password" className="form-control" value={loginForm.password} onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })} required />
+              <input type="password" className="form-control" value={loginForm.password} onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })} disabled={loginPending} required />
             </div>
-            <button className="btn btn-primary w-100" type="submit">Sign In</button>
-            <button type="button" className="btn btn-outline-light w-100 mt-2" onClick={() => setShowRegister(true)}>Create Account</button>
+            <button className="btn btn-primary w-100" type="submit" disabled={loginPending}>
+              {loginPending ? <><span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true" />Connecting…</> : 'Sign In'}
+            </button>
+            <button type="button" className="btn btn-outline-light w-100 mt-2" onClick={() => setShowRegister(true)} disabled={loginPending}>Create Account</button>
+            <div className="text-muted small mt-2">If the API has been idle, the first sign-in can take about 50 seconds to connect.</div>
             <div className="text-muted small mt-3">Default users: admin/admin123, officer/officer123, student/student123</div>
           </form>
         ) : (

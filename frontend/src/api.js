@@ -31,7 +31,11 @@ async function request(path, options = {}) {
 }
 
 export const api = {
-  login: (payload) => request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  login: (payload) => request('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(75000)
+  }),
   register: (payload) => request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
 
   getStudents: (params) => request(`/students${toQuery(params)}`),
